@@ -18,6 +18,7 @@ from ohsome_quality_api.definitions import Color, get_attribution
 from ohsome_quality_api.geodatabase import client as db_client
 from ohsome_quality_api.indicators.base import BaseIndicator
 from ohsome_quality_api.topics.models import Topic
+from ohsome_quality_api.utils.figures import add_logo
 
 logger = logging.getLogger(__name__)
 
@@ -265,6 +266,9 @@ class RoadComparison(BaseIndicator):
             barmode="stack",
             title=_("Road Comparison"),
             yaxis={"title": _("Matched road length [%]")},
+            # extra top margin reserves space for the logo outside the plot
+            # area, since the stacked bars always reach exactly 100%
+            margin=dict(t=100),
         )
 
         fig.update_layout(
@@ -277,6 +281,8 @@ class RoadComparison(BaseIndicator):
                 "x": 0.6,
             },
         )
+
+        add_logo(fig, x=0.98, y=1.1, xanchor="right", yanchor="bottom", sizex=0.09)
 
         raw = fig.to_dict()
         raw["layout"].pop("template")  # remove boilerplate
