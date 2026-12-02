@@ -15,7 +15,6 @@ from ohsome_quality_api.attributes.definitions import (
 from ohsome_quality_api.indicators.base import BaseIndicator
 from ohsome_quality_api.ohsome_api import client as ohsome_api_client
 from ohsome_quality_api.topics.models import Topic
-from ohsome_quality_api.utils.figures import add_logo
 
 logger = logging.getLogger(__name__)
 
@@ -152,7 +151,7 @@ class AttributeCompleteness(BaseIndicator):
             tags=tags,
         )
 
-    def create_figure(self) -> None:
+    def _build_figure(self) -> None:
         """Create a gauge chart.
 
         The gauge chart shows the percentage of features having the requested
@@ -207,11 +206,21 @@ class AttributeCompleteness(BaseIndicator):
         fig.update_xaxes(visible=False)
         fig.update_yaxes(visible=False)
 
-        add_logo(fig, x=0.95, y=0.05, xanchor="right", yanchor="bottom", sizex=0.16)
-
         raw = fig.to_dict()
         raw["layout"].pop("template")  # remove boilerplate
         self.result.figure = raw
+
+    def _watermark_annotation(self) -> dict:
+        annotation = super()._watermark_annotation()
+        annotation.update(
+            {
+                "x": 0.5,
+                "y": 0.02,
+                "xanchor": "center",
+                "yanchor": "top",
+            }
+        )
+        return annotation
 
     def compute_units_for_all_and_matched(self) -> tuple[str, str]:
         assert self.absolute_value_1 is not None  # noqa

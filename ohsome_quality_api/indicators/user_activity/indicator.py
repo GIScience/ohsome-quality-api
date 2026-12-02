@@ -13,7 +13,6 @@ from geojson import Feature
 from ohsome_quality_api.indicators.base import BaseIndicator
 from ohsome_quality_api.ohsome_api import client as ohsome_client
 from ohsome_quality_api.topics.models import Topic
-from ohsome_quality_api.utils.figures import add_logo
 
 logger = logging.getLogger(__name__)
 
@@ -89,7 +88,7 @@ class UserActivity(BaseIndicator):
         )
         self.result.description += "\n" + label_description
 
-    def create_figure(self):
+    def _build_figure(self):
         if check_major_edge_cases(sum(self.bin_total.users_abs)):
             logger.info("No user activity. Skipping figure creation.")
             return
@@ -191,9 +190,7 @@ class UserActivity(BaseIndicator):
                 bordercolor="rgba(0,0,0,0.1)",
                 borderwidth=1,
             ),
-            # extra top margin reserves space for the logo outside the plot
-            # area, since a single month's bar can spike up to the axis max
-            margin=dict(l=60, r=30, t=90, b=60),
+            margin=dict(l=60, r=30, t=60, b=60),
         )
 
         fig.update_xaxes(
@@ -217,8 +214,6 @@ class UserActivity(BaseIndicator):
             gridcolor="rgba(200,200,200,0.3)",
             zeroline=False,
         )
-
-        add_logo(fig, x=0.98, y=1.12, xanchor="right", yanchor="bottom", sizex=0.09)
 
         raw = fig.to_dict()
         raw["layout"].pop("template")  # remove boilerplate

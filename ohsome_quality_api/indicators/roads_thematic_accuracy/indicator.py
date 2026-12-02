@@ -16,7 +16,6 @@ from ohsome_quality_api.definitions import Color
 from ohsome_quality_api.geodatabase import client
 from ohsome_quality_api.indicators.base import BaseIndicator
 from ohsome_quality_api.topics.models import Topic
-from ohsome_quality_api.utils.figures import add_logo
 
 logger = logging.getLogger(__name__)
 
@@ -139,7 +138,7 @@ class RoadsThematicAccuracy(BaseIndicator):
             + f"{self.result.timestamp_osm.strftime('%Y')}."
         )
 
-    def create_figure(self) -> None:
+    def _build_figure(self) -> None:
         # TODO: Why is there no legend if only left plot has been plotted.
         # TODO: Make sure there is always a legend!
         if self.matched_data is None:
@@ -177,17 +176,23 @@ class RoadsThematicAccuracy(BaseIndicator):
                 xanchor="center",
                 x=0.5,
             ),
-            # extra top margin reserves space for the logo outside the plot
-            # area, since a bar can reach the axis maximum with no headroom
-            # (e.g. when all attributes are present and in agreement)
-            margin=dict(t=90),
         )
-
-        add_logo(fig, x=0.99, y=1.1, xanchor="right", yanchor="bottom", sizex=0.08)
 
         raw = fig.to_dict()
         raw["layout"].pop("template")  # remove boilerplate
         self.result.figure = raw
+
+    def _watermark_annotation(self) -> dict:
+        annotation = super()._watermark_annotation()
+        annotation.update(
+            {
+                "xref": "paper",
+                "x": 0.5,
+                "xanchor": "center",
+                "yshift": -15,
+            }
+        )
+        return annotation
 
 
 def plot_presence(result: MatchedData) -> pgo.Bar:

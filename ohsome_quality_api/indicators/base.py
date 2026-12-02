@@ -137,9 +137,51 @@ class BaseIndicator(metaclass=ABCMeta):
         """
         pass
 
-    @abstractmethod
     def create_figure(self) -> None:
+        self._build_figure()
+        self._brand_figure()
+
+    @abstractmethod
+    def _build_figure(self) -> None:
+        """Build the result figure. Implemented by each indicator."""
         pass
+
+    def _brand_figure(self) -> None:
+        """Add a small "Powered by HeiGIT" caption to the result figure."""
+        if self.result.figure is None:
+            return
+        layout = self.result.figure["layout"]
+        # pull tick labels away from the axis line (leaving tick marks
+        # themselves unchanged) so the caption fits between the axis and
+        # its labels instead of over them
+        for key, axis in layout.items():
+            if (
+                key.startswith("xaxis")
+                and isinstance(axis, dict)
+                and axis.get("visible", True)
+            ):
+                axis["ticks"] = "outside"
+                axis["ticklabelstandoff"] = max(axis.get("ticklabelstandoff") or 0, 10)
+        layout.setdefault("annotations", []).append(self._watermark_annotation())
+
+    def _watermark_annotation(self) -> dict:
+        """Return the "Powered by HeiGIT" annotation.
+
+        Overwrite in a subclass to place the watermark elsewhere on the
+        figure if the default bottom-right corner collides with the
+        indicator's own figure elements.
+        """
+        return {
+            "text": "Powered by HeiGIT",
+            "xref": "paper",
+            "yref": "paper",
+            "x": 1,
+            "y": 0,
+            "xanchor": "right",
+            "yanchor": "top",
+            "showarrow": False,
+            "font": {"size": 10, "color": "rgba(0,0,0,0.45)"},
+        }
 
     def _get_default_figure(self) -> None:
         fig = go.Figure(

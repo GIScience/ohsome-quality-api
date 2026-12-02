@@ -24,7 +24,6 @@ from ohsome_quality_api.definitions import Color
 from ohsome_quality_api.geodatabase import client
 from ohsome_quality_api.indicators.base import BaseIndicator
 from ohsome_quality_api.topics.models import Topic
-from ohsome_quality_api.utils.figures import add_logo
 
 logger = logging.getLogger(__name__)
 # Source: https://land.copernicus.eu/content/corine-land-cover-nomenclature-guidelines/docs/pdf/CLC2018_Nomenclature_illustrated_guide_20190510.pdf
@@ -232,7 +231,7 @@ class LandCoverThematicAccuracy(BaseIndicator):
             f"{label_description} {self.templates.result_description} {note}"
         )
 
-    def create_figure(self) -> None:
+    def _build_figure(self) -> None:
         if self.result.label == "undefined":
             logger.info("Result is undefined. Skipping figure creation.")
             return
@@ -241,6 +240,20 @@ class LandCoverThematicAccuracy(BaseIndicator):
             self._create_figure_single_class()
         else:
             self._create_figure_multi_class()
+
+    def _watermark_annotation(self) -> dict:
+        annotation = super()._watermark_annotation()
+        if self.clc_class:
+            # place next to (right of) the legend instead of the default corner
+            annotation.update(
+                {
+                    "x": 0.72,
+                    "y": 0.15,
+                    "xanchor": "left",
+                    "yanchor": "middle",
+                }
+            )
+        return annotation
 
     def _create_figure_multi_class(self):
         bars = []
@@ -314,13 +327,8 @@ class LandCoverThematicAccuracy(BaseIndicator):
                     "range": [0, 100],
                 },
                 showlegend=False,
-                # extra top margin reserves space for the logo outside the plot
-                # area, since bars can span the entire plotting area edge-to-edge
-                margin=dict(t=90),
             ),
         )
-
-        add_logo(fig, x=0.98, y=1.08, xanchor="right", yanchor="bottom", sizex=0.1)
 
         raw = fig.to_dict()
         raw["layout"].pop("template")  # remove boilerplate
@@ -475,8 +483,6 @@ class LandCoverThematicAccuracy(BaseIndicator):
         )
         fig.update_xaxes(visible=False)
         fig.update_yaxes(visible=False)
-
-        add_logo(fig, x=0.98, y=0.95, xanchor="right", yanchor="top", sizex=0.1)
 
         raw = fig.to_dict()
         raw["layout"].pop("template")  # remove boilerplate

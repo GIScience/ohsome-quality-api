@@ -18,7 +18,6 @@ from ohsome_quality_api.definitions import Color, get_attribution
 from ohsome_quality_api.geodatabase import client as db_client
 from ohsome_quality_api.indicators.base import BaseIndicator
 from ohsome_quality_api.topics.models import Topic
-from ohsome_quality_api.utils.figures import add_logo
 
 logger = logging.getLogger(__name__)
 
@@ -172,7 +171,7 @@ class RoadComparison(BaseIndicator):
         # remove double white spaces
         self.result.description = " ".join(self.result.description.split())
 
-    def create_figure(self) -> None:
+    def _build_figure(self) -> None:
         edge_cases = [self.check_major_edge_cases(k) for k in self.data_ref]
         if self.result.label == "undefined" and all(edge_cases):
             logger.info(
@@ -266,9 +265,6 @@ class RoadComparison(BaseIndicator):
             barmode="stack",
             title=_("Road Comparison"),
             yaxis={"title": _("Matched road length [%]")},
-            # extra top margin reserves space for the logo outside the plot
-            # area, since the stacked bars always reach exactly 100%
-            margin=dict(t=100),
         )
 
         fig.update_layout(
@@ -282,11 +278,21 @@ class RoadComparison(BaseIndicator):
             },
         )
 
-        add_logo(fig, x=0.98, y=1.1, xanchor="right", yanchor="bottom", sizex=0.09)
-
         raw = fig.to_dict()
         raw["layout"].pop("template")  # remove boilerplate
         self.result.figure = raw
+
+    def _watermark_annotation(self) -> dict:
+        annotation = super()._watermark_annotation()
+        annotation.update(
+            {
+                "xref": "paper",
+                "x": 0.5,
+                "xanchor": "center",
+                "yshift": -15,
+            }
+        )
+        return annotation
 
     def check_major_edge_cases(self, dataset: str) -> str:
         """If edge case is present return description if not return empty string."""

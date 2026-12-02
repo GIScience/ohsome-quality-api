@@ -28,7 +28,6 @@ from ohsome_quality_api.definitions import Color
 from ohsome_quality_api.indicators.base import BaseIndicator
 from ohsome_quality_api.ohsome_api import client as ohsome_client
 from ohsome_quality_api.topics.models import Topic
-from ohsome_quality_api.utils.figures import add_logo
 
 logger = logging.getLogger(__name__)
 
@@ -211,7 +210,7 @@ class Currentness(BaseIndicator):
         )
         self.result.description += "\n" + label_description
 
-    def create_figure(self):
+    def _build_figure(self):
         if self.result.label == "undefined":
             logger.info("Result is undefined. Skipping figure creation.")
             return
@@ -293,9 +292,6 @@ class Currentness(BaseIndicator):
             title_text=_("Currentness"),
             barmode="relative",
             hovermode="x unified",
-            # extra top margin reserves space for the logo outside the plot area,
-            # since the stacked bars fill the entire plotting area edge-to-edge
-            margin=dict(t=100),
         )
         fig.update_xaxes(
             title_text=_("Date of Last Edit"),
@@ -327,18 +323,6 @@ class Currentness(BaseIndicator):
             x=0.02,
             y=0.95,
             bgcolor="rgba(255,255,255,0.66)",
-        )
-
-        # placed above the plot domain (outside the axes), since the stacked
-        # bars cover the entire plotting area and leave no empty corner
-        add_logo(
-            fig,
-            x=0.99,
-            y=1.2,
-            xanchor="right",
-            yanchor="bottom",
-            sizex=0.09,
-            opacity=1,
         )
 
         raw = fig.to_dict()
