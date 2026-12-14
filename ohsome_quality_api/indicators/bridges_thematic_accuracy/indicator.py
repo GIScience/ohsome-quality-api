@@ -22,7 +22,7 @@ logger = logging.getLogger(__name__)
 QUERIES_DIR = Path(__file__).parent / "queries"
 
 # Mark attributes for gettext extractor (to be translated)
-[_(attribute) for attribute in ["name", "width", "height"]]
+[_(attribute) for attribute in ["name", "width", "height", "weight"]]
 
 
 @dataclass
@@ -44,7 +44,7 @@ class BridgesThematicAccuracy(BaseIndicator):
         self,
         topic: Topic,
         feature: Feature,
-        attribute: Literal["name", "width", "height"] | None = None,
+        attribute: Literal["name", "width", "height", "weight"] | None = None,
     ) -> None:
         super().__init__(topic=topic, feature=feature)
         self.attribute: str | None = attribute
