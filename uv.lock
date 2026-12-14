@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12, <3.14"
 resolution-markers = [
     "python_full_version >= '3.13'",
@@ -919,7 +919,7 @@ dev = [
     { name = "pytest-asyncio", specifier = ">=1.3.0" },
     { name = "pytest-cov", specifier = ">=7.0.0" },
     { name = "pytest-mock", specifier = ">=3.15.1" },
-    { name = "pytest-nodeid-to-filepath", git = "https://github.com/GIScience/pytest-nodeid-to-filepath" },
+    { name = "pytest-nodeid-to-filepath" },
     { name = "pytest-randomly", specifier = ">=4.0.1" },
     { name = "pytest-sugar", specifier = ">=1.1.1" },
     { name = "pytest-xdist", specifier = ">=3.8.0" },
@@ -1327,9 +1327,13 @@ wheels = [
 [[package]]
 name = "pytest-nodeid-to-filepath"
 version = "0.1.0"
-source = { git = "https://github.com/GIScience/pytest-nodeid-to-filepath#bbe8d80ea2eefd5201a1e97697b56546e0e515f6" }
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pytest" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/31/41/68d344a6a8eb96de86c8699a189b7eb734d69a4f63630a493c61b8956907/pytest_nodeid_to_filepath-0.1.0.tar.gz", hash = "sha256:1cf93a9f8a008e2eee05869d281bed3b4cc879651d0a245f474360d6a6c00e08", size = 18173, upload-time = "2026-06-23T11:44:48.273Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a3/1a/b4ae4c2fab790636c98e2e904557e44f899503d2ee070f985bf69f724fbd/pytest_nodeid_to_filepath-0.1.0-py3-none-any.whl", hash = "sha256:f3ce7f4d8b6a1deae3b88b43a0db984d69cd913759076c599868e4eb2b65dc22", size = 20082, upload-time = "2026-06-23T11:44:46.883Z" },
 ]
 
 [[package]]
