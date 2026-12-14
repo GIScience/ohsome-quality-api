@@ -89,6 +89,7 @@ RESPONSE_SCHEMA_GEOJSON = Schema(
 pytestmark = pytest.mark.parametrize(
     "headers,schema",
     [
+        ({"accept": "*/*"}, RESPONSE_SCHEMA_JSON),
         ({"accept": "application/json"}, RESPONSE_SCHEMA_JSON),
         ({"accept": "application/geo+json"}, RESPONSE_SCHEMA_GEOJSON),
     ],
@@ -143,10 +144,10 @@ def test_indicators_custom_topic(
     response = client.post(endpoint, json=parameters, headers=headers)
     result = response.json()
     assert schema.is_valid(result)
-    if headers["accept"] == "application/json":
-        assert result["result"][0]["topic"]["filter"] == ohsome_filter
-    else:
+    if headers["accept"] == "application/geo+json":
         assert result["features"][0]["properties"]["topic"]["filter"] == ohsome_filter
+    else:
+        assert result["result"][0]["topic"]["filter"] == ohsome_filter
 
 
 @oqapi_vcr.use_cassette

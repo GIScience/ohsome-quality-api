@@ -77,6 +77,8 @@ from ohsome_quality_api.utils.helper import (
 
 MEDIA_TYPE_GEOJSON = "application/geo+json"
 MEDIA_TYPE_JSON = "application/json"
+MEDIA_TYPE_ANY = "*/*"
+
 STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
 
 TAGS_METADATA = [
@@ -238,6 +240,9 @@ def empty_api_response() -> dict:
     responses={
         200: {
             "content": {
+                "*/*": {
+                    "schema": {"$ref": "#/components/schemas/IndicatorJSONResponse"}
+                },
                 "application/json": {
                     "schema": {"$ref": "#/components/schemas/IndicatorJSONResponse"}
                 },
@@ -264,6 +269,9 @@ async def post_attribute_completeness(
     responses={
         200: {
             "content": {
+                "*/*": {
+                    "schema": {"$ref": "#/components/schemas/IndicatorJSONResponse"}
+                },
                 "application/json": {
                     "schema": {"$ref": "#/components/schemas/IndicatorJSONResponse"}
                 },
@@ -289,6 +297,9 @@ async def post_land_cover_thematic_accuracy(
     responses={
         200: {
             "content": {
+                "*/*": {
+                    "schema": {"$ref": "#/components/schemas/IndicatorJSONResponse"}
+                },
                 "application/json": {
                     "schema": {"$ref": "#/components/schemas/IndicatorJSONResponse"}
                 },
@@ -314,6 +325,9 @@ async def post_land_cover_completeness(
     responses={
         200: {
             "content": {
+                "*/*": {
+                    "schema": {"$ref": "#/components/schemas/IndicatorJSONResponse"}
+                },
                 "application/json": {
                     "schema": {"$ref": "#/components/schemas/IndicatorJSONResponse"}
                 },
@@ -339,6 +353,9 @@ async def post_roads_thematic_accuracy(
     responses={
         200: {
             "content": {
+                "*/*": {
+                    "schema": {"$ref": "#/components/schemas/IndicatorJSONResponse"}
+                },
                 "application/json": {
                     "schema": {"$ref": "#/components/schemas/IndicatorJSONResponse"}
                 },
@@ -379,7 +396,7 @@ async def _post_indicator(
 
     indicators = await main.create_indicator(key=key, topic=topic, **parameters_)
 
-    if request.headers["accept"] == MEDIA_TYPE_JSON:
+    if request.headers["accept"] in (MEDIA_TYPE_JSON, MEDIA_TYPE_ANY):
         return {
             "result": [i.as_dict(exclude_label=True) for i in indicators],
             "attribution": {
@@ -397,7 +414,8 @@ async def _post_indicator(
             },
         }
     else:
-        detail = "Content-Type needs to be either {0} or {1}".format(
+        detail = "Content-Type needs to be either {0}, {1} or {2}".format(
+            MEDIA_TYPE_ANY,
             MEDIA_TYPE_JSON,
             MEDIA_TYPE_GEOJSON,
         )
