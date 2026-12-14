@@ -87,7 +87,7 @@ TAGS_METADATA = [
 description = """
 Data quality estimations for OpenStreetMap.
 
-[Homepage](https://api.quality.ohsome.org) | [Dashboard](https://ohsome-dashboard.heigit.org#backend=oqtApi)
+[Homepage](https://heigit.org/technology/#osm-data) | [Dashboard](https://ohsome-dashboard.heigit.org)
 """
 
 if "FASTAPI_I18N__LOCALE_DIR" not in os.environ:
