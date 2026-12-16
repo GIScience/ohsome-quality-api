@@ -140,6 +140,7 @@ async def test_calculate_no_shared_attribute(
         "name",
         "width",
         "height",
+        # TODO: add weight
         None,
     ),
 )

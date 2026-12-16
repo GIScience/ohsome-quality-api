@@ -16,6 +16,9 @@ from ohsome_quality_api.definitions import Color
 from ohsome_quality_api.geodatabase import client
 from ohsome_quality_api.indicators.base import BaseIndicator
 from ohsome_quality_api.topics.models import Topic
+from ohsome_quality_api.utils.figure_helpers import (
+    watermark_annotation_thematic_accuracy_indicator,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -45,8 +48,9 @@ class BridgesThematicAccuracy(BaseIndicator):
         topic: Topic,
         feature: Feature,
         attribute: Literal["name", "width", "height", "weight"] | None = None,
+        clipped: bool = False,
     ) -> None:
-        super().__init__(topic=topic, feature=feature)
+        super().__init__(topic=topic, feature=feature, clipped=clipped)
         self.attribute: str | None = attribute
         self.matched_data: MatchedData | None = None
 
@@ -134,7 +138,7 @@ class BridgesThematicAccuracy(BaseIndicator):
             + f"{self.result.timestamp_osm.strftime('%Y')}."
         )
 
-    def create_figure(self) -> None:
+    def _build_figure(self) -> None:
         # TODO: Why is there no legend if only left plot has been plotted.
         # TODO: Make sure there is always a legend!
         if self.matched_data is None:
@@ -177,6 +181,11 @@ class BridgesThematicAccuracy(BaseIndicator):
         raw = fig.to_dict()
         raw["layout"].pop("template")  # remove boilerplate
         self.result.figure = raw
+
+    def _watermark_annotation(self) -> dict:
+        return watermark_annotation_thematic_accuracy_indicator(
+            super()._watermark_annotation()
+        )
 
 
 def plot_presence(result: MatchedData) -> pgo.Bar:

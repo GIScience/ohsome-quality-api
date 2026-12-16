@@ -372,7 +372,7 @@ class RoadsThematicAccuracyRequest(IndicatorRequest):
 
 
 class BridgesThematicAccuracyRequest(IndicatorRequest):
-    attribute: Literal["name", "width", "height"] | None = Field(
+    attribute: Literal["name", "width", "height", "weight"] | None = Field(
         default=None,
         title="Attribute",
         description=_("Attribute to compare between DLM and OSM."),

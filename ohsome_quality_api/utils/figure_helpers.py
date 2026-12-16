@@ -15,3 +15,15 @@ def watermark_annotation_comparison_indicator(annotation: dict) -> dict:
         }
     )
     return annotation
+
+
+def watermark_annotation_thematic_accuracy_indicator(annotation: dict) -> dict:
+    annotation.update(
+        {
+            "xref": "paper",
+            "x": 0.5,
+            "xanchor": "center",
+            "yshift": -15,
+        }
+    )
+    return annotation

@@ -17,28 +17,28 @@ bridges AS (
 SELECT
     COUNT(*) AS total_dlm,
     COUNT(*) FILTER (
-        WHERE matched AND bro IS NOT NULL AND bro_osm IS NOT NULL
+        WHERE matched AND BKG_maxweight IS NOT NULL AND maxweight IS NOT NULL
     ) AS present_in_both,
     COUNT(*) FILTER (
-        WHERE matched AND bro IS NULL AND bro_osm IS NOT NULL
+        WHERE matched AND BKG_maxweight IS NULL AND maxweight IS NOT NULL
     ) AS only_osm,
     COUNT(*) FILTER (
-        WHERE matched AND bro IS NOT NULL AND bro_osm IS NULL
+        WHERE matched AND BKG_maxweight IS NOT NULL AND maxweight IS NULL
     ) AS only_dlm,
     COUNT(*) FILTER (
-        WHERE matched AND bro IS NULL AND bro_osm IS NULL
+        WHERE matched AND BKG_maxweight IS NULL AND maxweight IS NULL
     ) AS missing_both,
     COUNT(*) FILTER (
         WHERE matched
-              AND bro IS NOT NULL
-              AND bro_osm IS NOT NULL
-              AND abs(bro - bro_osm) <= 0.5
+              AND BKG_maxweight IS NOT NULL
+              AND maxweight IS NOT NULL
+              AND abs(BKG_maxweight - maxweight) <= 0.5
     ) AS present_in_both_agree,
     COUNT(*) FILTER (
         WHERE matched
-              AND bro IS NOT NULL
-              AND bro_osm IS NOT NULL
-              AND abs(bro - bro_osm) > 0.5
+              AND BKG_maxweight IS NOT NULL
+              AND maxweight IS NOT NULL
+              AND abs(BKG_maxweight - maxweight) > 0.5
     ) AS present_in_both_not_agree,
     COUNT(*) FILTER (WHERE NOT matched) AS not_matched
 FROM bridges;
