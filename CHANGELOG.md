@@ -2,6 +2,10 @@
 
 ## Current Main
 
+### New Features
+
+* add bridge-thematic-accuracy indicator ([#1054])
+
 ### Other Changes
 
 * refactor: remove topic data model ([#987])
@@ -9,6 +13,7 @@
 * add watermarks to indicator plots ([#1059])
 
 [#987]: https://github.com/GIScience/ohsome-quality-api/pull/978
+[#1054]: https://github.com/GIScience/ohsome-quality-api/pull/1054
 [#1055]: https://github.com/GIScience/ohsome-quality-api/pull/1055
 [#1059]: https://github.com/GIScience/ohsome-quality-api/pull/1059
 
