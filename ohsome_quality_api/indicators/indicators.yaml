@@ -68,6 +68,7 @@ roads-thematic-accuracy:
 bridges-thematic-accuracy:
   name: Bridge Accuracy
   quality_dimension: none
+  supports_clipping: false
   description: >-
     Comparison of OSM bridge attributes with the attributes from the <a
     target="_blank"
