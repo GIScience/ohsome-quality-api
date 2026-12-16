@@ -5,16 +5,24 @@
 ### New Features
 
 * add bridge-thematic-accuracy indicator ([#1054])
+* mapping-saturation: include asymptote confidence interval in result (fd3dbc86)
+* feat: allow clip parameter ([#1058]) (91c3b1fb)
+
+### Bug Fixes
+
+* api: explicitly allow accept header to be any (`*/*`) (4a7aac4c)
 
 ### Other Changes
 
 * refactor: remove topic data model ([#987])
 * add attributes for the bridge topics ([#1055])
 * add watermarks to indicator plots ([#1059])
+* build: update plotly major version (c8dd939c)
 
 [#987]: https://github.com/GIScience/ohsome-quality-api/pull/978
 [#1054]: https://github.com/GIScience/ohsome-quality-api/pull/1054
 [#1055]: https://github.com/GIScience/ohsome-quality-api/pull/1055
+[#1058]: https://github.com/GIScience/ohsome-quality-api/pull/1058
 [#1059]: https://github.com/GIScience/ohsome-quality-api/pull/1059
 
 ## 2.2.0
