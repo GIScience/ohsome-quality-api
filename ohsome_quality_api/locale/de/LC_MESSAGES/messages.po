@@ -39,7 +39,7 @@ msgstr ""
 #: ohsome_quality_api/api/request_models.py:344
 #: ohsome_quality_api/api/request_models.py:378
 msgid "Attribute to compare between DLM and OSM."
-msgstr "Attributvollständigkeit"
+msgstr "Attribute zum Vergleichen zwischen DLM und OSM."
 
 #: ohsome_quality_api/attributes/attributes.yaml
 msgid "Height of Buildings"
@@ -343,7 +343,6 @@ msgid "For describing the voltage of substations."
 msgstr "Zur Beschreibung der Spannung von Umspannwerken."
 
 #: ohsome_quality_api/attributes/attributes.yaml
-#, fuzzy
 msgid ""
 "Company, corporation, person or any other entity who is directly in "
 "charge of the current operation of a map object."
@@ -510,12 +509,10 @@ msgstr ""
 " Landschaftsmodell (DLM) </a> dataset."
 
 #: ohsome_quality_api/indicators/indicators.yaml
-#, fuzzy
 msgid "Bridge Accuracy"
 msgstr "Thematische Genauigkeit für Straßen"
 
 #: ohsome_quality_api/indicators/indicators.yaml
-#, fuzzy
 msgid ""
 "Comparison of OSM bridge attributes with the attributes from the <a "
 "target=\"_blank\" "
@@ -801,9 +798,8 @@ msgid "Features [%]"
 msgstr "Features [%]"
 
 #: ohsome_quality_api/indicators/currentness/indicator.py:318
-#, fuzzy
 msgid "Features "
-msgstr "Features [%]"
+msgstr "Features "
 
 #: ohsome_quality_api/indicators/currentness/indicator.py:326
 #, python-brace-format
@@ -1025,7 +1021,7 @@ msgid "CORINE Land Cover (CLC) class"
 msgstr "CORINE Land Cover (CLC)-Klasse"
 
 #: ohsome_quality_api/indicators/land_cover_thematic_accuracy/indicator.py:224
-#, fuzzy, python-format
+#, python-format
 msgid "Warning: There is only %s coverage with the comparison data. "
 msgstr "Achtung: Es besteht nur %s Abdeckung mit den Vergleichsdaten."
 
@@ -1152,7 +1148,6 @@ msgstr ""
 "Fläche berücksichtigt."
 
 #: ohsome_quality_api/indicators/mapping_saturation/indicator.py:162
-#, fuzzy
 msgid "Unexpected saturation value."
 msgstr "Unerwartete Sättigungskurve"
 
@@ -1195,7 +1190,6 @@ msgid "Count"
 msgstr "Anzahl"
 
 #: ohsome_quality_api/indicators/mapping_saturation/indicator.py:260
-#, fuzzy
 msgid "Length"
 msgstr "Länge"
 
@@ -1249,7 +1243,6 @@ msgid ""
 msgstr ""
 
 #: ohsome_quality_api/indicators/mapping_saturation/templates.yaml
-#, fuzzy
 msgid ""
 "Saturation could not be calculated. No completeness estimation can be "
 "made."
@@ -1515,7 +1508,6 @@ msgid "Railways"
 msgstr "Eisenbahnen"
 
 #: ohsome_quality_api/topics/presets.yaml
-#, fuzzy
 msgid "Length of railway networks."
 msgstr "Eisenbahnnetze."
 
@@ -1582,7 +1574,6 @@ msgstr ""
 "Straßen, auf denen Fußverkehr erlaubt ist oder Gehwege existieren."
 
 #: ohsome_quality_api/topics/presets.yaml
-#, fuzzy
 msgid "Footway"
 msgstr "Fußweg"
 
@@ -1699,12 +1690,10 @@ msgid "Forests"
 msgstr "Wälder"
 
 #: ohsome_quality_api/topics/presets.yaml
-#, fuzzy
 msgid "Area of forests."
 msgstr "Anzahl der Wälder."
 
 #: ohsome_quality_api/topics/presets.yaml
-#, fuzzy
 msgid "Industrial Landuse"
 msgstr "Gewerbegebiete."
 
