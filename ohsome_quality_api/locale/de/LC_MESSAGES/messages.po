@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-14 16:08+0100\n"
+"POT-Creation-Date: 2026-12-16 13:21+0100\n"
 "PO-Revision-Date: 2025-03-12 14:17+1300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -381,11 +381,11 @@ msgstr "Breite der Brücke."
 
 #: ohsome_quality_api/attributes/attributes.yaml
 msgid "Maximum Weight"
-msgstr ""
+msgstr "Maximalgewicht"
 
 #: ohsome_quality_api/attributes/attributes.yaml
 msgid "Maximum allowed weight to travel across the bridge."
-msgstr ""
+msgstr "Maximal erlaubtes Gewicht, um die Brücke zu überqueren."
 
 #: ohsome_quality_api/indicators/base.py:187
 msgid "The creation of the Indicator was unsuccessful."
@@ -510,7 +510,7 @@ msgstr ""
 
 #: ohsome_quality_api/indicators/indicators.yaml
 msgid "Bridge Accuracy"
-msgstr "Thematische Genauigkeit für Straßen"
+msgstr "Thematische Genauigkeit für Brücken"
 
 #: ohsome_quality_api/indicators/indicators.yaml
 msgid ""
@@ -573,7 +573,7 @@ msgstr ""
 "haben die ausgewählten zusätzlichen $tags (übereinstimmend: $matched). "
 
 #: ohsome_quality_api/indicators/bridges_thematic_accuracy/indicator.py:96
-#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:105
+#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:107
 msgid ""
 " The graph on the left shows information for the presence of attributes "
 "in the two datasets."
@@ -582,7 +582,7 @@ msgstr ""
 "von Attributen in den beiden Datensätzen."
 
 #: ohsome_quality_api/indicators/bridges_thematic_accuracy/indicator.py:101
-#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:110
+#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:112
 msgid ""
 " The right graphs shows the agreement for all elements that contain the "
 "selected attribute(s) in both datasets."
@@ -599,7 +599,7 @@ msgstr ""
 "ausgewählte(n) Attribut(e) in beiden Datensätzen vorhanden ist/sind."
 
 #: ohsome_quality_api/indicators/bridges_thematic_accuracy/indicator.py:117
-#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:126
+#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:128
 msgid "'All attributes'"
 msgstr "'Alle Attribute'"
 
@@ -608,12 +608,12 @@ msgid " Height is only compared for bridges going over a road."
 msgstr " Die Höhe wird nur für Brücken verglichen, die über eine Straße führen."
 
 #: ohsome_quality_api/indicators/bridges_thematic_accuracy/indicator.py:133
-#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:137
+#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:139
 msgid " The DLM data is from "
 msgstr "Die DLM-Daten sind von "
 
 #: ohsome_quality_api/indicators/bridges_thematic_accuracy/indicator.py:135
-#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:139
+#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:141
 msgid " and the OSM data is from "
 msgstr " und die OSM-Daten sind von "
 
@@ -622,52 +622,52 @@ msgid "Number of bridges"
 msgstr "Anzahl der Brücken"
 
 #: ohsome_quality_api/indicators/bridges_thematic_accuracy/indicator.py:191
-#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:195
+#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:197
 msgid "In both"
 msgstr "In beiden"
 
 #: ohsome_quality_api/indicators/bridges_thematic_accuracy/indicator.py:192
-#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:196
+#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:198
 msgid "Only in DLM"
 msgstr "Nur im DLM"
 
 #: ohsome_quality_api/indicators/bridges_thematic_accuracy/indicator.py:193
-#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:197
+#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:199
 msgid "Only in OSM"
 msgstr "Nur in OSM"
 
 #: ohsome_quality_api/indicators/bridges_thematic_accuracy/indicator.py:194
-#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:198
+#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:200
 msgid "Missing in both"
 msgstr "Fehlt in beiden"
 
 #: ohsome_quality_api/indicators/bridges_thematic_accuracy/indicator.py:220
-#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:226
+#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:228
 msgid "Attribute Presence [# (%)]"
 msgstr "Attributvollständigkeit"
 
 #: ohsome_quality_api/indicators/bridges_thematic_accuracy/indicator.py:228
-#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:234
+#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:236
 msgid "Attributes are the same"
 msgstr "Attribut ist gleich "
 
 #: ohsome_quality_api/indicators/bridges_thematic_accuracy/indicator.py:229
-#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:235
+#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:237
 msgid "Attributes are different"
 msgstr "Attribute sind unterschiedlich"
 
 #: ohsome_quality_api/indicators/bridges_thematic_accuracy/indicator.py:233
-#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:239
+#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:241
 msgid "Attribute is the same"
 msgstr "Attribut ist gleich "
 
 #: ohsome_quality_api/indicators/bridges_thematic_accuracy/indicator.py:234
-#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:240
+#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:242
 msgid "Attribute is different"
 msgstr "Attribute sind unterschiedlich"
 
 #: ohsome_quality_api/indicators/bridges_thematic_accuracy/indicator.py:256
-#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:264
+#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:266
 msgid "Attribute Alignment [# (%)]"
 msgstr "Attributübereinstimmung [# (%)]"
 
@@ -1338,7 +1338,7 @@ msgstr ""
 "Straßenlänge von $total_length km, von denen $matched_length km von den "
 "Straßen in OSM gedeckt sind. "
 
-#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:116
+#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:118
 msgid ""
 " There are no matched roads where the selected attribute(s) are present "
 "in both datasets"
@@ -1346,7 +1346,7 @@ msgstr ""
 " Es gibt keine übereinstimmenden Straßen, bei denen das/die "
 "ausgewählte(n) Attribut(e) in beiden Datensätzen vorhanden ist/sind."
 
-#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:170
+#: ohsome_quality_api/indicators/roads_thematic_accuracy/indicator.py:172
 msgid "Length (in km)"
 msgstr "Länge (in km)"
 
