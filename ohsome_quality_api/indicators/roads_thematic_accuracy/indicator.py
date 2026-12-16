@@ -16,6 +16,9 @@ from ohsome_quality_api.definitions import Color
 from ohsome_quality_api.geodatabase import client
 from ohsome_quality_api.indicators.base import BaseIndicator
 from ohsome_quality_api.topics.models import Topic
+from ohsome_quality_api.utils.figure_helpers import (
+    watermark_annotation_thematic_accuracy_indicator,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -184,16 +187,9 @@ class RoadsThematicAccuracy(BaseIndicator):
         self.result.figure = raw
 
     def _watermark_annotation(self) -> dict:
-        annotation = super()._watermark_annotation()
-        annotation.update(
-            {
-                "xref": "paper",
-                "x": 0.5,
-                "xanchor": "center",
-                "yshift": -15,
-            }
+        return watermark_annotation_thematic_accuracy_indicator(
+            super()._watermark_annotation()
         )
-        return annotation
 
 
 def plot_presence(result: MatchedData) -> pgo.Bar:
