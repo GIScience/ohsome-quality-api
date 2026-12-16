@@ -58,11 +58,9 @@ class BridgesThematicAccuracy(BaseIndicator):
     async def coverage(cls, inverse=False) -> list[Feature]:
         # TODO: do we want two separate coverages for Germany?
         if inverse:
-            query = (
-                "SELECT ST_AsGeoJSON(inversed) FROM osm_corine_intersection_coverage"
-            )
+            query = "SELECT ST_AsGeoJSON(inversed) FROM osm_dlm_intersection_coverage"
         else:
-            query = "SELECT ST_AsGeoJSON(simple) FROM osm_corine_intersection_coverage"
+            query = "SELECT ST_AsGeoJSON(simple) FROM osm_dlm_intersection_coverage"
         result = await client.fetch(query)
         return [Feature(geometry=geojson.loads(result[0][0]))]
 
