@@ -161,6 +161,90 @@ To check the direction of the road, the vector of both geometries is calculated.
 
 - A. Wöltche, "Open source map matching with Markov decision processes: A new method and a detailed benchmark with existing approaches", Transactions in GIS, vol. 27, no. 7, pp. 1959–1991, Oct. 2023, doi: [10.1111/tgis.13107](https://onlinelibrary.wiley.com/doi/full/10.1111/tgis.13107).
 
+## Bridge Accuracy
+Comparison of OSM bridge attributes with the attributes from the 
+[Digitales Landschaftsmodell (DLM)](https://mis.bkg.bund.de/trefferanzeige?docuuid=66656563-c818-4587-bde1-f4bed2787851) 
+dataset.
+
+### Methods and Data
+- Extrinsic approach
+
+### Basis-DLM
+Bridges from the Basis-DLM of the German Federal Agency for Cartography and 
+Geodesy. Polygons are turned into a centerline along their long side.
+
+### OSM data
+OSM bridges: bridge=* (except bridge=no) or man_made=bridge, as lines or polygons.
+One real bridge is often be mapped several OSM features, such as two carriageways, a footway 
+and an outline. All of them are used.
+
+| **Attribute** | **OSM tags** | **DLM attribute** | **Description** |
+|--------------|---|---|---|
+| **name**     | `bridge:name`, `name` | `NAM` | Name of the bridge |
+| **width**    | `maxwidth`, `maxwidth:physical` | `BRO` | Width of the bridge |
+| **height**   | `maxheight`, `maxheight:physical` (bridge); `maxheight`, `maxheight:signed` (road below) | `DHU` | Clearance height for vehicles passing under the bridge |
+| **weight**   | `maxweight`, `maxweight:signed`, `maxweight:hgv`, `maxweightrating`, `maxweightrating:hgv`, `maxweight:forward`, `maxweight:backward` | *none* | Maximum weight allowed on the bridge |
+
+### Processing
+
+#### Matching
+
+- Each OSM bridge is buffered by 10 m.
+- A Basis-DLM bridge counts as matched if at least half of it lies inside one of the buffers.
+- All OSM features within the buffer are assigned to the DLM bridge, ordered by how much they overlap with it.
+
+#### Name
+
+OSM attribute selection:`bridge:name` is preferred; `name`is used only
+if no matched OSM feature has a `bridge:name`.
+The names were compared using 
+the [Levenshtein ratio](https://en.wikipedia.org/wiki/Levenshtein_distance)
+and were counted as a match when their Levensthein ratio was above 0.8.
+
+#### Width
+
+OSM attribute selection: `maxwidth` is preferred, otherwise `maxwidth:physical` is used.
+Values are converted to metres. Values count as a match when they differ by at most 0.5 m.
+
+#### Height
+
+Unlike the other attributes, the height is a property of the space **under** the bridge, so roads crossing below are used too:
+
+- **Roads below:** OSM car roads (motorway, residential, service, living street etc.) that cross under the Basis-DLM bridge.
+  - Roads leading onto the bridge are excluded: they must cross at an angle of at least 15°.
+  - Roads that are bridges themselves are excluded.
+- **Highway bridge:** a bridge with at least one such road below. _Only these bridges count for the height comparison/completeness_.
+- **Sources:** heights from the matched OSM bridges and from the roads below are treated equally, and the **lowest** value is used if multiple are present.
+- **Default height:** `maxheight=default`, `none`, `unsigned` (and similar), or `maxheight:signed=no`, means there is no sign. In Germany that implies at least **4.5 m**, so these values are converted to 4.5m.
+- **Unmatched bridges:** a bridge without a matched OSM bridge gets no height, even if a road below has one, because the bridge itself is missing in OSM.
+- **Result:** the share of highway bridges with a height (in both datasets) and the share of matching heights (counts as matching if the height difference between datasets is at most 0.5m.
+
+#### Weight
+
+Taken only from the matched OSM bridges as the DLM dataset has no weight attribute.
+There are many OSM weight tags, so they are prioritized 
+in the same order as in the table above if there are multiple.
+If several matched features have the same max weight tag, 
+the lowest value is used.
+Values are converted to tonnes and tags implying there is no max weight sign 
+like `maxweight=none`, `unsigned`, or `maxweight:signed=no` are counted as the general 
+legal limit of **40 t**.
+
+### Limitations
+For this indicator, OSM bridges that are missing from the Basis-DLM aren't evaluated.
+Also, the default height (4.5 m) and default weight (40 t) mean "no sign", 
+not a measured value. For weight, about two thirds of all OSM values are defaults.
+
+The Basis-DLM generally has very little attribute data for bridges, meaning OSM 
+data quality mostly cannot be evaluated when comparing it to this dataset.
+
+For **Width**, no values are present, so it can't be compared, and only OSM 
+completeness can be reported.
+For **Height**, almost no values are present while the Basis-DLM has no **Weight** 
+attribute at all. About 1.4% of DLM bridges have the **Name** attribute, 
+so name comparison is possible, though only for a small share of bridges.
+
+
 
 ## Attribute Completeness
 Derive the ratio of OSM features with present attributes.
