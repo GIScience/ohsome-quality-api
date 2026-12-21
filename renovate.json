@@ -35,6 +35,23 @@
       "matchDepNames": [
         "python"
       ]
+    },
+    {
+      "groupName": "dev",
+      "matchManagers": [
+        "pep621"
+      ],
+      "matchDepTypes": [
+        "tool.uv.dev-dependencies"
+      ],
+      "automerge": true
+    },
+    {
+      "groupName": "dev",
+      "matchManagers": [
+        "pre-commit"
+      ],
+      "automerge": true
     }
   ]
 }
