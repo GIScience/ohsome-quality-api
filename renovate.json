@@ -37,21 +37,16 @@
       ]
     },
     {
-      "groupName": "dev",
+      "groupName": "development dependencies",
       "matchManagers": [
-        "pep621"
+        "pep621",
+        "pre-commit"
       ],
       "matchDepTypes": [
-        "tool.uv.dev-dependencies"
+        "dependency-groups",
+        "repository"
       ],
       "automerge": true
     },
-    {
-      "groupName": "dev",
-      "matchManagers": [
-        "pre-commit"
-      ],
-      "automerge": true
-    }
   ]
 }
