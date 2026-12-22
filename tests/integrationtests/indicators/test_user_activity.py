@@ -3,7 +3,7 @@ from datetime import datetime
 import pytest
 from pytest_approval.main import verify_plotly
 
-from ohsome_quality_api.indicators.user_activity.indicator import UserActivity
+from ohsome_quality_api.indicators import UserActivity
 from tests.integrationtests.utils import oqapi_vcr
 
 pytestmark = pytest.mark.asyncio

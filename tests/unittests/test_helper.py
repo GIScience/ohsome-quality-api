@@ -4,10 +4,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from ohsome_quality_api.indicators import MappingSaturation
 from ohsome_quality_api.indicators.base import BaseIndicator
 from ohsome_quality_api.indicators.definitions import get_indicator_metadata
 from ohsome_quality_api.indicators.mapping_saturation import models
-from ohsome_quality_api.indicators.mapping_saturation.indicator import MappingSaturation
 from ohsome_quality_api.utils.helper import (
     camel_to_hyphen,
     get_class_from_key,

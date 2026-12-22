@@ -5,7 +5,7 @@ import pytest
 from pytest_approval.main import verify, verify_plotly
 
 from ohsome_quality_api.api.request_models import CorineLandCoverClass
-from ohsome_quality_api.indicators.land_cover_thematic_accuracy.indicator import (
+from ohsome_quality_api.indicators import (
     LandCoverThematicAccuracy,
 )
 from tests.conftest import FIXTURE_DIR

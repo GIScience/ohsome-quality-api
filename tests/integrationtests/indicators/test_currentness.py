@@ -9,9 +9,9 @@ from pydantic_core import to_jsonable_python
 from pytest_approval.main import verify, verify_plotly
 
 from ohsome_quality_api.definitions import Color
+from ohsome_quality_api.indicators import Currentness
 from ohsome_quality_api.indicators.currentness.indicator import (
     Bin,
-    Currentness,
     check_major_edge_cases,
     check_minor_edge_cases,
     create_bin,

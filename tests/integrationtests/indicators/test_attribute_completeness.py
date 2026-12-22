@@ -6,7 +6,7 @@ import pytest
 from pytest_approval.main import verify, verify_plotly
 
 from ohsome_quality_api.attributes.definitions import get_attributes
-from ohsome_quality_api.indicators.attribute_completeness.indicator import (
+from ohsome_quality_api.indicators import (
     AttributeCompleteness,
 )
 from tests.integrationtests.utils import (
