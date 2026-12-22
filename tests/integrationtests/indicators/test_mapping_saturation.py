@@ -6,7 +6,7 @@ import pytest
 from geojson.feature import Feature
 from pytest_approval.main import verify, verify_plotly
 
-from ohsome_quality_api.indicators.mapping_saturation.indicator import (
+from ohsome_quality_api.indicators import (
     MappingSaturation,
 )
 from tests.integrationtests.utils import oqapi_vcr

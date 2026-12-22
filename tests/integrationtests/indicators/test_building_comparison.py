@@ -4,7 +4,7 @@ from unittest.mock import AsyncMock
 import pytest
 from pytest_approval.main import verify, verify_plotly
 
-from ohsome_quality_api.indicators.building_comparison.indicator import (
+from ohsome_quality_api.indicators import (
     BuildingComparison,
 )
 from tests.integrationtests.utils import oqapi_vcr

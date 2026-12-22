@@ -2,7 +2,7 @@ import asyncpg_recorder
 import pytest
 from pytest_approval.main import verify, verify_plotly
 
-from ohsome_quality_api.indicators.land_cover_completeness.indicator import (
+from ohsome_quality_api.indicators import (
     LandCoverCompleteness,
 )
 from tests.integrationtests.utils import oqapi_vcr

@@ -5,7 +5,7 @@ import asyncpg_recorder
 import pytest
 from pytest_approval.main import verify, verify_json, verify_plotly
 
-from ohsome_quality_api.indicators.roads_thematic_accuracy.indicator import (
+from ohsome_quality_api.indicators import (
     RoadsThematicAccuracy,
 )
 

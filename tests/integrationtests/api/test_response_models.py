@@ -7,7 +7,7 @@ from ohsome_quality_api.api.response_models import (
     IndicatorGeoJSONResponse,
     IndicatorJSONResponse,
 )
-from ohsome_quality_api.indicators.mapping_saturation.indicator import MappingSaturation
+from ohsome_quality_api.indicators import MappingSaturation
 from tests.integrationtests.utils import oqapi_vcr
 
 

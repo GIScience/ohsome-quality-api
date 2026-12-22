@@ -13,8 +13,6 @@ import geojson
 import numpy as np
 from geojson import Feature, FeatureCollection
 
-from ohsome_quality_api.indicators.mapping_saturation.models import BaseStatModel
-
 logger = logging.getLogger(__name__)
 
 
@@ -24,13 +22,8 @@ def get_class_from_key(class_type: str, key: str):
     # - Hard code import of classes
     # - Dynamically import all classes in package
     #     - https://julienharbulot.com/python-dynamical-import.html
-    class_path = "ohsome_quality_api.{0}s.{1}.{2}".format(
-        class_type,
-        hyphen_to_snake(key),
-        class_type,
-    )
-    class_name = hyphen_to_camel(key)
-    return getattr(importlib.import_module(class_path), class_name)
+    package = importlib.import_module(f"ohsome_quality_api.{class_type}s")
+    return getattr(package, hyphen_to_camel(key))
 
 
 def camel_to_snake(camel: str) -> str:
@@ -87,6 +80,8 @@ def json_serialize(obj):
     It should return a JSON encodable version of the object or raise a TypeError.
     https://docs.python.org/3/library/json.html#basic-usage
     """
+    from ohsome_quality_api.indicators.mapping_saturation.models import BaseStatModel
+
     if isinstance(obj, date | datetime):
         return obj.isoformat()
     elif isinstance(obj, BaseStatModel):
