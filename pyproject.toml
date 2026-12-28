@@ -67,6 +67,10 @@ build-backend = "uv_build"
 
 [tool.uv]
 add-bounds = "major"
+# https://docs.astral.sh/uv/guides/integration/renovate/#dependency-cooldown
+# https://blog.pypi.org/posts/2026-04-02-incident-report-litellm-telnyx-supply-chain-attack/#protecting-yourself-as-a-developer
+# Needs to be in sync with renovate.json
+exclude-newer = "7 days"
 
 [tool.uv.build-backend]
 module-root = ""
