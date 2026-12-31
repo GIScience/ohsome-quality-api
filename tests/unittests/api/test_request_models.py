@@ -274,8 +274,9 @@ def test_filter_error_hint(field, expression, geometry_error, bpolys):
         assert "geometry:point" in error["msg"]
         assert "no viable alternative" not in error["msg"]
     else:
+        adapter = TypeAdapter(OhsomeFilter)
         with pytest.raises(ValidationError) as original:
-            TypeAdapter(OhsomeFilter).validate_python(expression)
+            adapter.validate_python(expression)
         assert error["msg"] == original.value.errors()[0]["msg"]
 
 
