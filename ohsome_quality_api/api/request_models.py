@@ -1,15 +1,19 @@
 import json
+import re
 from enum import Enum
-from typing import Literal, Self
+from typing import Annotated, Literal, Self
 
 import geojson
 from fastapi_i18n import _
 from geojson_pydantic import Feature, FeatureCollection, MultiPolygon, Polygon
-from ohsome_filter_to_sql import OhsomeFilter
+from ohsome_filter_to_sql.main import OhsomeFilter, ParserValueError
 from pydantic import (
     BaseModel,
     ConfigDict,
     Field,
+    ValidationError,
+    ValidatorFunctionWrapHandler,
+    WrapValidator,
     computed_field,
     field_validator,
     model_validator,
@@ -74,6 +78,34 @@ class BaseBpolys(BaseConfig):
         return geojson.loads(value.model_dump_json())
 
 
+def validate_filter_syntax(value: object, handler: ValidatorFunctionWrapHandler) -> str:
+    try:
+        return handler(value)
+    except ValidationError as exc:
+        # Match only the parser's failing fragment, never the whole request.
+        # Preserve the original diagnostic for ambiguous or unfamiliar errors.
+        match exc.errors():
+            case [{"ctx": {"error": ParserValueError() as error}}]:
+                diagnostic = str(error)
+            case _:
+                raise
+        if not re.fullmatch(
+            r"line \d+:\d+ (?:no viable alternative at input "
+            r"'geometry\s*:\s*(?:\w+\s*)?\)?'"
+            r"|mismatched input '[^']*' expecting GEOMETRY_TYPE"
+            r"|missing GEOMETRY_TYPE at '[^']*')",
+            diagnostic,
+        ):
+            raise
+        raise ValueError(
+            "Invalid ohsome filter syntax. For geometry, use geometry:point, "
+            "geometry:line, geometry:polygon or geometry:collection."
+        ) from exc
+
+
+RequestFilter = Annotated[OhsomeFilter, WrapValidator(validate_filter_syntax)]
+
+
 class IndicatorRequest(BaseBpolys, BaseRequestContext):
     topic: TopicEnum = Field(
         title="Topic Key",
@@ -81,7 +113,7 @@ class IndicatorRequest(BaseBpolys, BaseRequestContext):
         examples=["buildings", "roads"],
     )
     topic_title: str | None = None
-    topic_filter: OhsomeFilter | None = Field(
+    topic_filter: RequestFilter | None = Field(
         default=None,
         examples=["spring=yes and geometry:point"],
     )
@@ -215,7 +247,7 @@ class AttributeCompletenessKeyRequest(IndicatorRequest):
 
 
 class AttributeCompletenessFilterRequest(IndicatorRequest):
-    attribute_filter: OhsomeFilter = Field(
+    attribute_filter: RequestFilter = Field(
         title="Attribute Filter",
         description=_("ohsome filter query representing custom attributes."),
         examples=["height=*"],
