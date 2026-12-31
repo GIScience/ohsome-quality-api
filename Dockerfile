@@ -1,5 +1,5 @@
 # build python app
-FROM python:3.13-slim AS builder
+FROM python:3.15-slim AS builder
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
 WORKDIR /app
@@ -33,7 +33,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 RUN uv run pybabel compile -d ohsome_quality_api/locale
 
-FROM python:3.13-slim
+FROM python:3.15-slim
 
 WORKDIR /app
 
