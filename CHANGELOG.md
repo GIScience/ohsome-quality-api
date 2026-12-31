@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Bug Fixes
+
+* Explain geometry syntax in invalid topic and attribute filter errors ([#1051](https://github.com/GIScience/ohsome-quality-api/issues/1051))
+
 ## 2.3.0
 
 ### New Features

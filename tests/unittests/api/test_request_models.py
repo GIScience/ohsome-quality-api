@@ -1,7 +1,8 @@
 from contextvars import ContextVar
 
 import pytest
-from pydantic import ValidationError
+from ohsome_filter_to_sql import OhsomeFilter
+from pydantic import TypeAdapter, ValidationError
 
 from ohsome_quality_api.api.request_context import RequestContext
 from ohsome_quality_api.api.request_models import (
@@ -237,3 +238,66 @@ def test_bridges_thematic_accuracy_request_invalid_topic(bpolys):
             topic="buildings",
             attribute="width",
         )
+
+
+@pytest.mark.parametrize("field", ["topicFilter", "attributeFilter"])
+@pytest.mark.parametrize(
+    ("expression", "geometry_error"),
+    [
+        ("wheelchair=* and (geometry:other)", True),
+        ("geometry : other", True),
+        ("geometry:", True),
+        ("wheelchair=* and (geometry:)", True),
+        ("geometry:point and name=", False),
+        ('name="geometry:other" and (', False),
+        ("geometry:point=", False),
+        ("geometry:point and type:other", False),
+        (42, False),
+    ],
+)
+def test_filter_error_hint(field, expression, geometry_error, bpolys):
+    params = {
+        "topic": "custom-topic",
+        "topicTitle": "Accessibility",
+        "topicFilter": "amenity=*",
+        "measure": "count",
+        "attributeTitle": "Wheelchair",
+        "attributeFilter": "wheelchair=*",
+    }
+    params[field] = expression
+    with pytest.raises(ValidationError) as exc:
+        AttributeCompletenessFilterRequest(bpolys=bpolys, **params)
+
+    (error,) = exc.value.errors()
+    assert error["loc"] == (field,)
+    if geometry_error:
+        assert "geometry:point" in error["msg"]
+        assert "no viable alternative" not in error["msg"]
+    else:
+        adapter = TypeAdapter(OhsomeFilter)
+        with pytest.raises(ValidationError) as original:
+            adapter.validate_python(expression)
+        assert error["msg"] == original.value.errors()[0]["msg"]
+
+
+@pytest.mark.parametrize(
+    "expression",
+    [
+        "wheelchair=* and (geometry:point or geometry:polygon)",
+        "wheelchair=* and (geometry : point )",
+        'name="geometry:other"',
+        "geometry:other=*",
+    ],
+)
+def test_valid_geometry_filters_unchanged(expression, bpolys):
+    request = AttributeCompletenessFilterRequest(
+        bpolys=bpolys,
+        topic="custom-topic",
+        topic_title="Accessibility",
+        topic_filter=expression,
+        measure="count",
+        attribute_title="Wheelchair",
+        attribute_filter=expression,
+    )
+    assert request.topic_filter == expression
+    assert request.attribute_filter == expression
